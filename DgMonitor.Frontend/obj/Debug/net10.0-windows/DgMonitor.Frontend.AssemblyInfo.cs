@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DgMonitor.Frontend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ec2a4322117aeeacf6160387f114e2120d959425")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+89066cb8052e16ed181c22365f25aeb1ec97ebee")]
 [assembly: System.Reflection.AssemblyProductAttribute("DgMonitor.Frontend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DgMonitor.Frontend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,8 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "4n4VaC0KWnQ=",
+  "dgSpecHash": "/r6iT8v2bgg=",
   "success": true,
   "projectFilePath": "C:\\Programas\\Projetos\\DgMonitor\\DgMonitor.Frontend\\DgMonitor.Frontend.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "C:\\Users\\GuilhermeSuricaCampo\\.nuget\\packages\\system.codedom\\11.0.0\\system.codedom.11.0.0.nupkg.sha512",
+    "C:\\Users\\GuilhermeSuricaCampo\\.nuget\\packages\\system.management\\11.0.0\\system.management.11.0.0.nupkg.sha512"
+  ],
   "logs": []
 }

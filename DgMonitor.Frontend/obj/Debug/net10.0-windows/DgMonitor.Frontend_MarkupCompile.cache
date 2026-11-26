@@ -1,5 +1,5 @@
 ﻿DgMonitor.Frontend
-1.0.0.0
+
 
 winexe
 C#
@@ -12,9 +12,9 @@ TRACE;DEBUG;NET;NET10_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_O
 C:\Programas\Projetos\DgMonitor\DgMonitor.Frontend\App.xaml
 11407045341
 
-6-112723663
-206-155403781
+41679835349
+2081212629662
 MainWindow.xaml;
 
-True
+False
 
