@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Monitor.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8fc148a4b76793e90fc56be9bd225674f3a37726")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c943bf88d56935f8021b5459fb713f1057e8cf82")]
 [assembly: System.Reflection.AssemblyProductAttribute("Monitor.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Monitor.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
