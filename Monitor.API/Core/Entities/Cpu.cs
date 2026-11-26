@@ -13,6 +13,7 @@ internal class Cpu
     public UInt32 CurrentClockSpeed { get; private set; }
     public UInt32 NumbersOfCores { get; private set; }
     public UInt16 Family { get; private set; }
+    public UInt32 Threads { get; private set; } 
 
     #region Constructors
 
@@ -25,6 +26,7 @@ internal class Cpu
         CurrentClockSpeed = payload.CurrentClockSpeed;
         Family = payload.Family;
         NumbersOfCores = payload.NumbersOfCores;
+        Threads = payload.Threads;
     }
 
     #endregion
@@ -60,6 +62,7 @@ internal class Cpu
             UInt16 arch = (UInt16)service["Architecture"];
             UInt16 family = (UInt16)service["Family"];
             UInt32 numberOfCores = (UInt32)service["NumberOfCores"];
+            UInt32 threads = (UInt32)service["ThreadCount"];
 
             cpu = Cpu.BuildCpuObject(new CpuBuildObject
             {
@@ -69,7 +72,8 @@ internal class Cpu
                 Manufacturer = manufacturer,
                 Name = procName,
                 Family = family,
-                NumbersOfCores = numberOfCores
+                NumbersOfCores = numberOfCores,
+                Threads = threads
             });
         }
 
@@ -86,7 +90,8 @@ internal class Cpu
             Manufacturer = this.Manufacturer,
             Name = this.Name,
             Family = this.Family,
-            NumbersOfCores = this.NumbersOfCores
+            NumbersOfCores = this.NumbersOfCores,
+            Threads = this.Threads
         };
     }
 
@@ -130,7 +135,8 @@ internal class Cpu
             Manufacturer = this.Manufacturer,
             MaxClockSpeed = this.MaxClockSpeed,
             Name = this.Name,
-            NumbersOfCores = this.NumbersOfCores
+            NumbersOfCores = this.NumbersOfCores,
+            Threads = this.Threads
         };
     }
 
@@ -147,6 +153,7 @@ internal struct CpuInfo
     public UInt32 CurrentClockSpeed { get; set; }
     public UInt32 NumbersOfCores { get; set; }
     public UInt16 Family { get; set; }
+    public UInt32 Threads { get; set; } 
 }
 
 internal struct CpuBuildObject
@@ -158,6 +165,7 @@ internal struct CpuBuildObject
     public UInt32 CurrentClockSpeed { get; set; }
     public UInt32 NumbersOfCores { get; set; }
     public UInt16 Family { get; set; }
+    public UInt32 Threads { get; set; } 
 }
 
 internal static class CpuBehaviors
