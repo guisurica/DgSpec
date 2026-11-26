@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "TBKLO8pjsG8=",
+  "success": true,
+  "projectFilePath": "C:\\Programas\\Projetos\\DgMonitor\\Monitor.API\\Monitor.API.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\GuilhermeSuricaCampo\\.nuget\\packages\\system.codedom\\11.0.0\\system.codedom.11.0.0.nupkg.sha512",
+    "C:\\Users\\GuilhermeSuricaCampo\\.nuget\\packages\\system.management\\11.0.0\\system.management.11.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
