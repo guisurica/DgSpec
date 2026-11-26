@@ -1,4 +1,3 @@
 <Solution>
-  <Project Path="DgMonitor.Frontend/DgMonitor.Frontend.csproj" />
   <Project Path="Monitor.API/Monitor.API.csproj" />
 </Solution>
