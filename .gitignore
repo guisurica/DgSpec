@@ -80,6 +80,8 @@ build/
 bld/
 [Bb]in/
 [Oo]bj/
+obj/*.*
+obj/*
 
 # Visual Studo 2015 cache/options directory
 .vs/
@@ -123,6 +125,13 @@ artifacts/
 *.pidb
 *.svclog
 *.scc
+
+*.suo
+*.user
+_ReSharper.*
+bin
+obj
+packages
 
 # Chutzpah Test files
 _Chutzpah*
