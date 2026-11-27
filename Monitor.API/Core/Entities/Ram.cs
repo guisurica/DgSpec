@@ -21,9 +21,9 @@ internal class Ram
         };
     }
 
-    public static Ram BuildRamObject(RamBuildObject payload)
+    public static Ram BuildRamObject(RamBuildObject ram)
     {
-        return new Ram(payload);
+        return new Ram(ram);
     }
 
     public static Ram? Get()

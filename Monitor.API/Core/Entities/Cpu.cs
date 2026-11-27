@@ -33,9 +33,9 @@ internal class Cpu
 
     #region Build
 
-    public static Cpu BuildCpuObject(CpuBuildObject payload)
+    public static Cpu BuildCpuObject(CpuBuildObject cpu)
     {
-        return new Cpu(payload);
+        return new Cpu(cpu);
     }
 
     #endregion
