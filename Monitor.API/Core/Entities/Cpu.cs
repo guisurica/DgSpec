@@ -140,28 +140,28 @@ internal class Cpu
 
 }
 
-internal struct CpuInfo
+internal record CpuInfo
 {
-    public UInt16 Architecture { get; set; }
-    public string Manufacturer { get; set; }
-    public string Name { get; set; }
-    public UInt32 MaxClockSpeed { get; set; }
-    public UInt32 CurrentClockSpeed { get; set; }
-    public UInt32 NumbersOfCores { get; set; }
-    public UInt16 Family { get; set; }
-    public UInt32 Threads { get; set; } 
+    public UInt16 Architecture { get; init; }
+    public string Manufacturer { get; init; }
+    public string Name { get; init; }
+    public UInt32 MaxClockSpeed { get; init; }
+    public UInt32 CurrentClockSpeed { get; init; }
+    public UInt32 NumbersOfCores { get; init; }
+    public UInt16 Family { get; init; }
+    public UInt32 Threads { get; init; } 
 }
 
-internal struct CpuBuildObject
+internal record CpuBuildObject
 {
-    public UInt16 Architecture { get; set; }
-    public string Manufacturer { get; set; }
-    public string Name { get; set; }
-    public UInt32 MaxClockSpeed { get; set; }
-    public UInt32 CurrentClockSpeed { get; set; }
-    public UInt32 NumbersOfCores { get; set; }
-    public UInt16 Family { get; set; }
-    public UInt32 Threads { get; set; } 
+    public UInt16 Architecture { get; init; }
+    public string Manufacturer { get; init; }
+    public string Name { get; init; }
+    public UInt32 MaxClockSpeed { get; init; }
+    public UInt32 CurrentClockSpeed { get; init; }
+    public UInt32 NumbersOfCores { get; init; }
+    public UInt16 Family { get; init; }
+    public UInt32 Threads { get; init; } 
 }
 
 internal static class CpuBehaviors

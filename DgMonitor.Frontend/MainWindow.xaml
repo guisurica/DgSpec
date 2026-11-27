@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DgMonitor.Frontend"
         mc:Ignorable="d"
+        ResizeMode="NoResize"
         Title="DgMonitor" Height="450" Width="850">
     <Grid>
         <Rectangle HorizontalAlignment="Left" Height="187" Margin="10,10,0,0" Stroke="Black" VerticalAlignment="Top" Width="276"/>
@@ -12,7 +13,7 @@
         <Rectangle HorizontalAlignment="Left" Height="346" Margin="327,10,0,0" Stroke="Black" VerticalAlignment="Top" Width="463"/>
         <Label x:Name="CpuQTitle" HorizontalAlignment="Left" Margin="18,14,0,0" Content="CPU" VerticalAlignment="Top" Width="120" FontSize="18" FontFamily="Segoe UI Semibold"/>
         <Label x:Name="MemoQTItle" HorizontalAlignment="Left" Margin="18,212,0,0" Content="RAM" VerticalAlignment="Top" Width="120" FontFamily="Segoe UI Semibold" FontSize="18"/>
-        <Label x:Name="TasksQTitle" HorizontalAlignment="Left" Margin="332,14,0,0" Content="TASKS" VerticalAlignment="Top" Width="120" FontFamily="Segoe UI Semibold" FontSize="18"/>
+        <Label x:Name="TasksQTitle" HorizontalAlignment="Left" Margin="344,10,0,0" Content="TASKS" VerticalAlignment="Top" Width="120" FontFamily="Segoe UI Semibold" FontSize="18" Height="29"/>
         <Label x:Name="CpuName" HorizontalAlignment="Left" Margin="17,53,0,0" VerticalAlignment="Top" Width="257" Content="{Binding Name, Mode=OneWay}" Height="25" />
         <Label x:Name="CpuArch" HorizontalAlignment="Left" Margin="17,81,0,0" VerticalAlignment="Top" Width="58" Content="{Binding Architecture, Mode=OneWay}" Height="26" />
         <Label x:Name="CpuFamily" HorizontalAlignment="Left" Margin="96,81,0,0" VerticalAlignment="Top" Width="176" Content="{Binding Family, Mode=OneWay}" RenderTransformOrigin="0.485,1.105" Height="26"  />
@@ -45,6 +46,15 @@
         <Label x:Name="FreeVirtualPhysicalRamBind" Content="{Binding FreeVirtualMemory, Mode=OneWay}" HorizontalAlignment="Left" Margin="129,292,0,0" VerticalAlignment="Top" RenderTransformOrigin="-0.413,0.007"/>
         <Label x:Name="TotalVirtualPhysicalRamLabel" Content="Total Virtual Ram:" HorizontalAlignment="Left" Margin="17,318,0,0" VerticalAlignment="Top"/>
         <Label x:Name="TotalVirtualPhysicalRamBind" Content="{Binding TotalVirtualMemory, Mode=OneWay}" HorizontalAlignment="Left" Margin="129,318,0,0" VerticalAlignment="Top"/>
+        <ListView x:Name="TaskListView" ItemsSource="{Binding Processes}"  Margin="344,39,76,95">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Process Id" DisplayMemberBinding="{Binding Id, Mode=OneWay}" />
+                    <GridViewColumn Header="Name" DisplayMemberBinding="{Binding Name, Mode=OneWay}" />
+                    <GridViewColumn Header="Caption" DisplayMemberBinding="{Binding Caption, Mode=OneWay}" />
+                </GridView>
+            </ListView.View>
+        </ListView>
 
     </Grid>
 </Window>

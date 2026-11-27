@@ -69,7 +69,7 @@ internal class Ram
     
 }
 
-internal struct RamBuildObject
+internal record RamBuildObject
 {
     public UInt64 TotalVirtualMemory { get; set; }
     public UInt64 TotalPhysicalMemory { get; set; }
@@ -78,7 +78,7 @@ internal struct RamBuildObject
 
 }
 
-internal struct RamInfo
+internal record RamInfo
 {
     public UInt64 TotalVirtualMemory { get; set; }
     public UInt64 TotalPhysicalMemory { get; set; }

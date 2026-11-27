@@ -14,25 +14,32 @@ internal class Process
         Id = process.Id;
     }
 
-    public static Process? Get()
+    public static ICollection<Process?> Get()
     {
         ManagementObjectSearcher searcher = RootQuery.CallSearcher(ProcessQueries.Standard);
 
-        Process? process = null;
+        Process[] processes = new Process[200];
+        int counter = 0;
 
         foreach (ManagementObject service in searcher.Get())
         {
-            process = Process.BuildProcessObject(new ProcessBuildObject
+
+            if (counter > processes.Length - 1) break;
+
+            Process process = Process.BuildProcessObject(new ProcessBuildObject
             {
                 Caption = (string)service["Caption"],
                 Id = (UInt32)service["ProcessId"],
                 Name = (string)service["Name"]
             });
+
+            processes[counter] = process;
+            counter++;
         }
 
         RootQuery.CloseSearcher(searcher);
 
-        return process;
+        return processes;
     }
 
     public static Process BuildProcessObject(ProcessBuildObject process)
@@ -40,21 +47,21 @@ internal class Process
         return new Process(process);
     }
 
-    public ProcessData Map()
+    public static ICollection<ProcessData?> Map(ICollection<Process> processes)
     {
-        return new ProcessData
+        return processes.Select(process => new ProcessData
         {
-            Caption = this.Caption,
-            Id = this.Id,
-            Name = this.Name
-        };
+            Caption = process.Caption,
+            Id = process.Id,
+            Name = process.Name
+        }).ToArray();
     }
 
 }
 
-internal struct ProcessBuildObject
+internal record ProcessBuildObject
 {
-    public string Name { get; set; }
-    public string Caption { get; set; }
+    public string Name { get; init; }
+    public string Caption { get; init; }
     public UInt32 Id { get; set; } 
 }

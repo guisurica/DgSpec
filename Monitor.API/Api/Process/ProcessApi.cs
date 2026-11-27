@@ -4,13 +4,13 @@ namespace Monitor.API.Api;
 
 public class ProcessApi : IProcessApi
 {
-    public ProcessData? Get()
+    public ICollection<ProcessData?> Get()
     {
-        Process? process = Process.Get();
+        ICollection<Process?> processes = Process.Get();
 
-        if (process == null) return null;
+        if (processes.Count() <= 0 || processes == null) return [];
 
-        ProcessData? data = process.Map();
+        ICollection<ProcessData?> data = Process.Map(processes);
 
         return data;
     }

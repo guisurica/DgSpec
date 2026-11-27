@@ -25,7 +25,9 @@ public class MainWindowData
     public UInt32 Threads { get; set; }
     public string Family { get; set; } = null!;
 
-    public MainWindowData(CpuData cpuData, RamData ramData)
+    public ICollection<ProcessData> Processes { get; set; } = new ProcessData[10];
+
+    public MainWindowData(CpuData cpuData, RamData ramData, ICollection<ProcessData> processes)
     {
         Architecture = cpuData.Architecture;
         Manufacturer = cpuData.Manufacturer;
@@ -40,6 +42,8 @@ public class MainWindowData
         TotalPhysicalMemory = ramData.TotalPhysicalMemory;
         FreePhysicalMemory = ramData.FreePhysicalMemory;
         FreeVirtualMemory = ramData.FreeVirtualMemory;
+
+        Processes = processes;
     }
 }
 
@@ -47,6 +51,7 @@ public partial class MainWindow : Window
 {
     private readonly ICpuApi _cpuApi = new CpuApi();
     private readonly IRamApi _ramApi = new RamApi();
+    private readonly IProcessApi _processApi = new ProcessApi();
 
     private MainWindowData data;
 
@@ -56,8 +61,9 @@ public partial class MainWindow : Window
 
         CpuData? cpu = _cpuApi.Get();
         RamData? ram = _ramApi.Get();
+        ICollection<ProcessData?> processes = _processApi.Get();
 
-        data = new MainWindowData(cpu, ram);
+        data = new MainWindowData(cpu, ram, processes);
 
         this.DataContext = data;
     }
