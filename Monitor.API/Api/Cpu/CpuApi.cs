@@ -1,4 +1,5 @@
 using Monitor.API.Api.DataTransfers;
+using Monitor.API.Api.Interfaces;
 using Monitor.API.Core.Entities;
 
 namespace Monitor.API.Api;

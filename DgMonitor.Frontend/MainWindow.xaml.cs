@@ -1,22 +1,64 @@
-﻿using Monitor.API.Api;
+﻿using Monitor.API.Api.Interfaces;
 using Monitor.API.Api.DataTransfers;
 using System.Windows;
+using Monitor.API.Api;
 
 namespace DgMonitor.Frontend;
 
 /// <summary>
 /// Interaction logic for MainWindow.xaml
 /// </summary>
+
+public class MainWindowData
+{
+    public double TotalVirtualMemory { get; set; }
+    public double TotalPhysicalMemory { get; set; }
+    public double FreePhysicalMemory { get; set; }
+    public double FreeVirtualMemory { get; set; }
+    
+    public string Architecture { get; set; } = null!;
+    public string Manufacturer { get; set; } = null!;
+    public string Name { get; set; } = null!;
+    public UInt32 MaxClockSpeed { get; set; }
+    public UInt32 CurrentClockSpeed { get; set; }
+    public UInt32 NumbersOfCores { get; set; }
+    public UInt32 Threads { get; set; }
+    public string Family { get; set; } = null!;
+
+    public MainWindowData(CpuData cpuData, RamData ramData)
+    {
+        Architecture = cpuData.Architecture;
+        Manufacturer = cpuData.Manufacturer;
+        Name = cpuData.Name;
+        MaxClockSpeed = cpuData.MaxClockSpeed;
+        CurrentClockSpeed = cpuData.CurrentClockSpeed;
+        NumbersOfCores = cpuData.NumbersOfCores;
+        Threads = cpuData.Threads;
+        Family = cpuData.Family;
+
+        TotalVirtualMemory = ramData.TotalVirtualMemory;
+        TotalPhysicalMemory = ramData.TotalPhysicalMemory;
+        FreePhysicalMemory = ramData.FreePhysicalMemory;
+        FreeVirtualMemory = ramData.FreeVirtualMemory;
+    }
+}
+
 public partial class MainWindow : Window
 {
     private readonly ICpuApi _cpuApi = new CpuApi();
+    private readonly IRamApi _ramApi = new RamApi();
+
+    private MainWindowData data;
 
     public MainWindow()
     {
         InitializeComponent();
 
         CpuData? cpu = _cpuApi.Get();
+        RamData? ram = _ramApi.Get();
 
-        this.DataContext = cpu;
+        data = new MainWindowData(cpu, ram);
+
+        this.DataContext = data;
     }
 }

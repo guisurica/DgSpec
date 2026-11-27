@@ -43,13 +43,7 @@ internal class Cpu
     #region Methods
     public static Cpu? Get()
     {
-        using ManagementObjectSearcher searcher = new ManagementObjectSearcher(
-            RootQuery.Root,
-            CpuQueries.Standard,
-            new System.Management.EnumerationOptions(
-            null, System.TimeSpan.MaxValue,
-            1, true, false, true,
-            true, false, true, true));
+        ManagementObjectSearcher searcher = RootQuery.CallSearcher(CpuQueries.Standard);
 
         Cpu cpu = null;
 
@@ -76,6 +70,8 @@ internal class Cpu
                 Threads = threads
             });
         }
+
+        RootQuery.CloseSearcher(searcher);
 
         return cpu;
     }

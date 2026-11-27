@@ -11,14 +11,31 @@
         <Rectangle HorizontalAlignment="Left" Height="154" Margin="10,202,0,0" Stroke="Black" VerticalAlignment="Top" Width="276"/>
         <Rectangle HorizontalAlignment="Left" Height="346" Margin="327,10,0,0" Stroke="Black" VerticalAlignment="Top" Width="463"/>
         <TextBox x:Name="CpuQTitle" HorizontalAlignment="Left" Margin="18,14,0,0" TextWrapping="Wrap" Text="CPU" VerticalAlignment="Top" Width="120" FontSize="18" FontFamily="Segoe UI Semibold" BorderBrush="White"/>
-        <TextBox x:Name="MemoQTItle" HorizontalAlignment="Left" Margin="20,217,0,0" TextWrapping="Wrap" Text="RAM" VerticalAlignment="Top" Width="120" FontFamily="Segoe UI Semibold" FontSize="18" BorderBrush="White"/>
-        <TextBox x:Name="TasksQTitle" HorizontalAlignment="Center" Margin="0,14,0,0" TextWrapping="Wrap" Text="TASKS" VerticalAlignment="Top" Width="120" FontFamily="Segoe UI Semibold" FontSize="18" BorderBrush="White"/>
+        <TextBox x:Name="MemoQTItle" HorizontalAlignment="Left" Margin="18,212,0,0" TextWrapping="Wrap" Text="RAM" VerticalAlignment="Top" Width="120" FontFamily="Segoe UI Semibold" FontSize="18" BorderBrush="White"/>
+        <TextBox x:Name="TasksQTitle" HorizontalAlignment="Left" Margin="332,14,0,0" TextWrapping="Wrap" Text="TASKS" VerticalAlignment="Top" Width="120" FontFamily="Segoe UI Semibold" FontSize="18" BorderBrush="White"/>
         <TextBox x:Name="CpuName" HorizontalAlignment="Left" Margin="18,45,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="257" BorderBrush="White" Text="{Binding Name, Mode=OneWay}" Height="39" />
         <TextBox x:Name="CpuArch" HorizontalAlignment="Left" Margin="20,89,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="58" BorderBrush="White" Text="{Binding Architecture, Mode=OneWay}" />
         <TextBox x:Name="CpuFamily" HorizontalAlignment="Left" Margin="99,89,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="176" BorderBrush="White" Text="{Binding Family, Mode=OneWay}" RenderTransformOrigin="0.485,1.105"  />
         <TextBox x:Name="CpuManufacturer" HorizontalAlignment="Left" Margin="20,112,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="176" BorderBrush="White" Text="{Binding Manufacturer, Mode=OneWay}" RenderTransformOrigin="0.485,1.105"  />
         <TextBox x:Name="CpuClocks" HorizontalAlignment="Left" Margin="224,112,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="51" BorderBrush="White" Text="{Binding NumbersOfCores, Mode=OneWay}" RenderTransformOrigin="0.485,1.105" Height="18"  />
         <TextBox x:Name="CpuThreads" HorizontalAlignment="Left" Margin="20,135,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="51" BorderBrush="White" Text="{Binding Threads, Mode=OneWay}" RenderTransformOrigin="0.485,1.105" Height="18"  />
+        <Label x:Name="TotalPhysicalRamLabel" Content="Total Physical Ram:" HorizontalAlignment="Left" Margin="14,243,0,0" VerticalAlignment="Top"/>
+        <Label x:Name="TotalPhysicalRamBind" HorizontalAlignment="Left" Margin="149,243,0,0" VerticalAlignment="Top" Content="{Binding TotalPhysicalMemory, Mode=OneWay}" />
+        <Label x:Name="FreePhysicalRamLabel" Content="Free Physical Ram:" HorizontalAlignment="Left" Margin="20,266,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.5">
+            <Label.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform AngleX="0"/>
+                    <RotateTransform/>
+                    <TranslateTransform X="-4.952"/>
+                </TransformGroup>
+            </Label.RenderTransform>
+        </Label>
+        <Label x:Name="FreePhysicalRamBind" Content="{Binding FreePhysicalMemory, Mode=OneWay}" HorizontalAlignment="Left" Margin="146,274,0,0" VerticalAlignment="Top"/>
+        <Label x:Name="FreeVirtualPhysicalRamLabel" Content="Free Virtual Ram:" HorizontalAlignment="Left" Margin="17,292,0,0" VerticalAlignment="Top"/>
+        <Label x:Name="FreeVirtualPhysicalRamBind" Content="{Binding FreeVirtualMemory, Mode=OneWay}" HorizontalAlignment="Left" Margin="146,300,0,0" VerticalAlignment="Top"/>
+        <Label x:Name="TotalVirtualPhysicalRamLabel" Content="Total Virtual Ram:" HorizontalAlignment="Left" Margin="17,318,0,0" VerticalAlignment="Top"/>
+        <Label x:Name="TotalVirtualPhysicalRamBind" Content="{Binding TotalVirtualMemory, Mode=OneWay}" HorizontalAlignment="Left" Margin="135,318,0,0" VerticalAlignment="Top"/>
 
     </Grid>
 </Window>
